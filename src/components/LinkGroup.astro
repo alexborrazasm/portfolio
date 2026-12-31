@@ -5,11 +5,12 @@ import IconExternalLink from './icons/IconExternalLink.astro';
 interface Props {
   githubUrl?: string;
   githubUrlLabel?: string;
+  repos?: { url: string; label: string }[];
   externalUrl?: string;
   externalUrlLabel?: string;
 }
 
-const { githubUrl, githubUrlLabel, externalUrl, externalUrlLabel } = Astro.props;
+const { githubUrl, githubUrlLabel, repos, externalUrl, externalUrlLabel } = Astro.props;
 ---
 
 <div class="links-container">
@@ -24,6 +25,18 @@ const { githubUrl, githubUrlLabel, externalUrl, externalUrlLabel } = Astro.props
       <IconGithub class="size-5" />
     </a>
   )}
+
+  {repos?.map((repo) => (
+    <a 
+      href={repo.url} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="link-icon gap-1 text-xs font-medium"
+    >
+      <IconGithub class="size-5" />
+      <span>{repo.label}</span>
+    </a>
+  ))}
 
   {externalUrl && (
     <a 

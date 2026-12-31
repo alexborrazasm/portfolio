@@ -13,33 +13,42 @@ import PrintFooter from '../components/PrintFooter.astro';
   <main class="cv-paper">
     <Hero
       name="Alexandre Borrazás Mancebo"
-      role="Full Stack Engineer"
+      role="Software Engineer"
       image="/photo.jpg" 
       email="alexborrazasm@gmail.com"
       linkedin="https://linkedin.com/in/alexborrazasm"
       github="https://github.com/alexborrazasm"
       birthDate="March 2, 1999"
       location="A Coruña, Spain"
-      about="Computer Engineering student at UDC focused on backend and full 
-        stack development, with a strong foundation in systems and software 
-        architecture. I build scalable APIs and real-time systems, combining 
-        low-level understanding with high-level product development. Experienced 
-        in implementing real-time communication using WebSockets, declarative 
-        infrastructure with NixOS and end-to-end solutions from backend to 
-        deployment. I enjoy shipping robust features while keeping systems 
-        maintainable, reproducible and efficient."
+      about="Software Engineer at FOSSA and Computer Engineering student at UDC, 
+        passionate about software architecture, with a strong systems foundation. I build 
+        scalable APIs and real-time systems, from low-level hardware to product, 
+        and enjoy keeping them maintainable and reproducible."
     />
+
+    <Section title="Work Experience">
+      <ExperienceItem 
+        title="Software Engineer"
+        company="FOSSA · Remote"
+        date="2026 — Present"
+        description="Full-stack development with a strong focus on architecture: Python backend 
+        (Flask, REST, MQTT, MongoDB, InfluxDB) and React/TypeScript frontend."
+        highlights={[
+          "Designing and building a new metrics system from scratch in Python.",
+          "Led the server migration to Ansible, owning its design end to end.",
+          "Cut Docker image sizes by over 50% and parallelized CI/CD pipelines.",
+        ]}
+        skills={["Python", "Flask", "React", "TypeScript", "MongoDB", "InfluxDB", "Docker", "Ansible", "Grafana"]}
+      />
+    </Section>
 
     <Section title="Education">
       <ExperienceItem 
         title="Degree in Computer Engineering"
         company="Universidade da Coruña (UDC)"
         date="2023 — Present"
-        description="Specializing in Computer Engineering. Focused on understanding 
-        the full stack of computing, from low-level hardware to high-level software 
-        architectures."
-        skills={["C/C++", "Java", "MySQL", "Python", "Javascript", "Flutter",
-          "Django", "Linux", "HTML5", "CSS3", "ARM"]}
+        description="Specializing in Computer Engineering, from low-level hardware to software architecture."
+        skills={["C/C++", "Java", "Python", "Javascript", "MySQL", "Django", "Linux", "ARM"]}
       />
     </Section>
 
@@ -48,14 +57,11 @@ import PrintFooter from '../components/PrintFooter.astro';
         title="First Prize Winner - HackUDC 2026"
         company="Denodo Track"
         date="2026"
-        description="Won the first prize in the Denodo challenge, demonstrating 
-          problem-solving skills, rapid prototyping and efficient data handling 
-          under pressure."
+        description="First prize in the Denodo challenge for rapid prototyping and efficient data handling."
         githubUrl="https://github.com/InnovateXYZ/HackUDC2026"
         externalUrl="https://devpost.com/software/k2-platform-hackudc-2026"
         externalUrlLabel='See on Devpost'
-        skills={["React", "Tailwind", "Python", "FastAPI", "Docker",
-          "Grafana", "Sqlite", "Data Visualization", "Hackathon"]}
+        skills={["React", "Python", "FastAPI", "Docker", "Grafana", "Sqlite"]}
       />
     </Section>
     
@@ -64,26 +70,21 @@ import PrintFooter from '../components/PrintFooter.astro';
         title="ESP32 Telemetry & Robotics API"
         company="Personal Project / BricoLabs"
         date="2026 — Present"
-        description="Architected a hardware-agnostic HTTP/WebSocket API for 
-        ESP32 robots. Developed a transport layer abstraction (WiFi/Ethernet) 
-        to decouple connectivity from logic. Features real-time data streaming 
-        and remote configuration for robotics competitions (OSHWDem)."
+        description="Hardware-agnostic HTTP/WebSocket API for ESP32 robots, with real-time telemetry and remote configuration over WiFi or Ethernet."
         githubUrl="https://github.com/TMP-Robots/TMP-API"
-        skills={["ESP32", "C++", "Arduino", "API REST", "WebSockets", "IoT", 
-          "Robotics", "API Design", "Git"]}
+        skills={["ESP32", "C++", "Arduino", "API REST", "WebSockets", "IoT", "Robotics"]}
       />
       <ExperienceItem 
-        title="Declarative Infrastructure & Home Lab"
-        company="Self-hosted NixOS Ecosystem"
+        title="Infrastructure as Code & Home Lab"
+        company="Self-hosted · NixOS → Ansible"
         date="2024 — Present"
-        description="Engineered a fully reproducible infrastructure using NixOS 
-          (Flakes) and Docker across VPS and on-premise nodes. Implemented 
-          declarative system configs, automated backups, and network segmentation 
-          with OpenWrt (VLANs). Focused on Infrastructure as Code (IaC) and 
-          maintaining services for the BricoLabs community."
-        githubUrl="https://github.com/alexborrazasm/nixos-dotfiles" 
-        skills={["NixOS", "Docker", "Proxmox", "GNU/Linux", "IaC", 
-          "Debian", "Restic", "Wireguard", "OpenWrt", "Git"]}
+        description="Built first with NixOS and moved to Ansible in 2026. 
+          Now running AlmaLinux and Docker across VPS and on-premise nodes, with automated backups and OpenWrt VLANs. Hosts services for BricoLabs."
+        repos={[
+          { url: "https://github.com/alexborrazasm/infra", label: "infra" },
+          { url: "https://github.com/alexborrazasm/nixos-dotfiles", label: "nixos-dotfiles" },
+        ]} 
+        skills={["AlmaLinux (RHEL)", "Ansible", "Docker", "Proxmox", "IaC", "Restic", "Wireguard", "Tailscale", "OpenWrt"]}
       />
     </Section>
 
@@ -92,43 +93,34 @@ import PrintFooter from '../components/PrintFooter.astro';
         name="Wiki.js"
         role="Open Source Contributor"
         url="https://js.wiki"
-        description="Contributed to the localization of the platform by 
-          translating documentation and core interface elements into Galician."
+        description="Translated documentation and core interface elements into Galician."
         date="2026 — Present"
       />
       <CommunityItem 
         name="Universidade da Coruña (UDC)"
         role="Peer Mentor"
-        description="Providing academic orientation to first-year Computer 
-          Science students. Helping them navigate the curriculum, tooling, and 
-          the university's ecosystem."
-        date="2025 — Present"
+        description="Guided first-year students through curriculum, tooling and university life."
+        date="2025 — 2026"
       />
       <CommunityItem 
         name="GPUL"
         role="Member"
         url="https://gpul.org"
-        description="Participating in the Free Software Users Group at 
-          Universidade da Coruña, promoting FOSS culture through technical 
-          workshops and seminars."
+        description="Promoting FOSS culture through technical workshops and seminars."
         date="2023 — Present"
       />
       <CommunityItem 
         name="OSHWDem Coruña"
         role="Organizer & Judge"
         url="https://oshwdem.org"
-        description="Core organizer for one of Spain's largest Open Hardware 
-          events (1,800+ attendees). Responsible for competition judging and 
-          developing technical infrastructure/services for the tournament 
-          stages."
+        description="Competition organizer and judge at an Open Hardware event with 1,800+ attendees."
         date="2023 — Present"
       />
       <CommunityItem 
         name="BricoLabs"
-        role="Active Member"
+        role="Board Member"
         url="https://bricolabs.cc"
-        description="Proactive collaboration on OSHW projects. Developed 
-          numerous experiments in robotics, electronics and IoT."
+        description="On the management board and maintaining all its cloud infrastructure. OSHW, robotics and IoT projects."
         date="2022 — Present"
       />
     </Section>

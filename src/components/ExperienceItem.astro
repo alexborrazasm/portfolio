@@ -7,15 +7,17 @@ interface Props {
   title: string;
   company: string;
   date: string;
-  description: string;
+  description?: string;
+  highlights?: string[];
   skills?: string[];
   githubUrl?: string;
   githubUrlLabel?: string;
+  repos?: { url: string; label: string }[];
   externalUrl?: string;
   externalUrlLabel?: string;
 }
 
-const { title, company, date, description, skills, ...links } = Astro.props;
+const { title, company, date, description, highlights, skills, ...links } = Astro.props;
 ---
 
 <div class="experience-item">
@@ -30,9 +32,13 @@ const { title, company, date, description, skills, ...links } = Astro.props;
     <DateBadge date={date} />
   </div>
   
-  <p class="description">
-    {description}
-  </p>
+  {description && <p class="description">{description}</p>}
+
+  {highlights && (
+    <ul class="highlights">
+      {highlights.map((item) => <li>{item}</li>)}
+    </ul>
+  )}
 
   <SkillBadge skills={skills} />
 
@@ -57,6 +63,10 @@ const { title, company, date, description, skills, ...links } = Astro.props;
 
   .description { 
     @apply mt-0.5 text-slate-600 leading-relaxed text-sm md:text-base; 
+  }
+
+  .highlights {
+    @apply list-disc pl-5 text-slate-600 leading-relaxed text-sm md:text-base;
   }
 
 </style>
